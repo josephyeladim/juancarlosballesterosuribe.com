@@ -87,6 +87,25 @@ nav a{flex:none;text-decoration:none;font-size:14px;opacity:.85;padding:14px 0}n
 </header>
 
 <style>
+.nov{padding:56px 0 24px}
+.nov .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:44px;align-items:center}
+.nov figure{margin:0}
+.nov img{width:100%;height:auto;display:block;box-shadow:0 18px 40px rgba(0,0,0,.28);border-radius:2px}
+.nov .tag{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.nov h2{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:44px;line-height:1.08;margin:.25em 0 .35em}
+.nov p{color:var(--soft);max-width:560px;line-height:1.6}
+@media(max-width:800px){.nov .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}.nov figure{max-width:260px}}
+</style>
+<section class="nov" id="novela-grafica"><div class="wrap">
+  <figure><img loading="lazy" src="/img/novela-portada.webp" width="700" height="987" alt="Portada de la novela gráfica En barrio Cuba, la voz de Edith: una ventana alta ilumina un cuarto oscuro"></figure>
+  <div>
+    <div class="tag">Próximamente</div>
+    <h2>Primera novela gráfica: En barrio Cuba, la voz de Edith</h2>
+    <p>Edith Stein, a oscuras en el habitáculo del silencio de una escuela de San José, escucha a diez estudiantes que miran por ella la música, la pintura y los libros que amó; sus palabras y sus dibujos, junto a las voces de Bach, Teresa de Jesús, Van Gogh o Dostoievski, devuelven a la literatura lo que la tesis doctoral encontró en el aula.</p>
+  </div>
+</div></section>
+
+<style>
 .intro{padding:72px 0 40px}
 .intro .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px}
 .facts{display:grid;gap:14px;align-content:start}
