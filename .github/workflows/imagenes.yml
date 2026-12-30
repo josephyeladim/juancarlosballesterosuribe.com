@@ -1,0 +1,68 @@
+name: imagenes-trebol
+on:
+  push:
+    paths: ['.github/workflows/imagenes.yml']
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar obras de Wikimedia Commons
+        run: |
+          mkdir out && cd out
+          python3 - <<'PY'
+          import urllib.request, urllib.parse, time
+          L = """01|Vincent van Gogh - Van Gogh's Bedroom in Arles - Google Art Project.jpg
+          02|Jean-François Millet - The Angelus - Google Art Project.jpg
+          03|Pierre-Auguste Renoir - Luncheon of the Boating Party - Google Art Project.jpg
+          04|Dürer Alte Pinakothek.jpg
+          05|Edgar Degas - The Ballet Class - Google Art Project.jpg
+          06|Johannes Vermeer - Girl Reading a Letter by an Open Window - Google Art Project.jpg
+          07|Gustav Klimt, 1907, Farm Garden with Sunflowers, Österreichische Galerie Belvedere.jpg
+          08|Pieter Bruegel the Elder - Children’s Games - Google Art Project.jpg
+          09|La Tour - La Madeleine à la veilleuse dite La Madeleine Terff, vers 1642 - 1644, RF 1949 11.jpg
+          10|Rembrandt-Philosophe en méditation-1632-Louvre.jpg
+          11|Mozart magic flute.jpg
+          12|Mary Stevenson Cassatt - In the Loge - Google Art Project.jpg
+          13|Johannes Vermeer - Lady at the Virginal with a Gentleman, 'The Music Lesson' - Google Art Project.jpg
+          14|1813 Schinkel Gotischer Dom am Wasser anagoria.JPG
+          15|Fragonard, The Reader.jpg
+          16|Vilhelm Hammershøi, Interiør fra Strandgade 30, 1900.jpg
+          17|Vincent van Gogh - Still life with Bible - Google Art Project.jpg
+          18|Joseph Mallord William Turner - Norham Castle, Sunrise - WGA23182.jpg
+          19|John Constable - The Hay Wain (1821).jpg
+          20|Johann Sebastian Bach 1746.jpg
+          21|Vincent van Gogh - The siesta (after Millet) - Google Art Project.jpg
+          22|Pieter de Hooch - The Courtyard of a House in Delft.jpg
+          23|Jean Siméon Chardin - La Gouvernante (The Governess) - WGA04762.jpg
+          24|Hiroshige, Sudden shower over Shin-Ohashi bridge and Atake, 1857 expanded.jpg
+          25|Gallery of the Louvre 1831-33 Samuel MorseFXD.jpg
+          26|Memling Angel Musicians 01.jpg
+          27|Jan Steen - The Village School (National Gallery of Ireland).jpg
+          28|Caspar David Friedrich - Monk by the Sea.jpg
+          29|Jean-François Millet - First Steps - 1962.407 - Cleveland Museum of Art.tif
+          30|Anker Die Dorfschule von 1848 1896.jpg
+          31|Vincent van Gogh - The yellow house (`The street') - Google Art Project.jpg"""
+          for line in L.strip().splitlines():
+              n, t = line.strip().split('|', 1)
+              u = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + urllib.parse.quote(t) + '?width=1400'
+              req = urllib.request.Request(u, headers={'User-Agent': 'TrebolRevista/1.0 (josephyeladim@gmail.com)'})
+              for k in range(3):
+                  try:
+                      open(f'{n}.jpg', 'wb').write(urllib.request.urlopen(req, timeout=60).read()); print(n, 'ok'); break
+                  except Exception as e:
+                      print(n, 'error', e); time.sleep(5)
+              time.sleep(1)
+          PY
+          ls -la
+      - name: Guardar en la rama imagenes
+        run: |
+          cd out
+          git init -q
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q -b imagenes
+          git add .
+          git commit -q -m "Obras de dominio público para Trébol, enero 2027"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" imagenes
